@@ -29,10 +29,12 @@ export function Calculator() {
   const object = objectTypes.find((o) => o.id === objectId)!;
 
   const { low, high } = useMemo(
-    () => ({
-      low: area * repair.from * object.factor,
-      high: area * repair.to * object.factor,
-    }),
+    () => {
+      const rate = object.id === "secondary" && "secondary" in repair
+        ? repair.secondary
+        : { from: repair.from * object.factor, to: repair.to * object.factor };
+      return { low: area * rate.from, high: area * rate.to };
+    },
     [area, repair, object]
   );
 
